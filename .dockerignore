@@ -1,0 +1,14 @@
+**
+!prisma
+!prisma/**
+!public
+!public/**
+!src
+!src/**
+!jsconfig.json
+!next.config.mjs
+!package.json
+!package-lock.json
+!postcss.config.mjs
+!tailwind.config.js
+!tailwind.config.mjs

@@ -1,10 +1,10 @@
 import { notFound } from 'next/navigation';
 import ProductDetails from '@/views/product/ProductDetails';
-import * as productService from '@/server/services/productService';
+import { findProduct } from '@/server/storeCatalog';
 
 export async function generateMetadata({ params }) {
   const { id } = await params;
-  const p = await productService.findById(id);
+  const p = await findProduct(id);
   if (!p) return { title: 'Product not found · YUWA' };
   return {
     title: `${p.name} · YUWA`,
@@ -14,7 +14,7 @@ export async function generateMetadata({ params }) {
 
 export default async function Page({ params }) {
   const { id } = await params;
-  const detail = await productService.findById(id);
+  const detail = await findProduct(id);
   if (!detail) notFound();
   return <ProductDetails detail={detail} />;
 }

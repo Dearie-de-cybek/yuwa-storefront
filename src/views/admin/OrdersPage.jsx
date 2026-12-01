@@ -8,7 +8,7 @@ import { toast } from 'sonner';
 import { Search, Loader2 } from 'lucide-react';
 import Skeleton from '../../components/ui/Skeleton';
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL;
+const API_URL = process.env.NEXT_PUBLIC_API_URL ?? '';
 
 const STATUSES = ['PENDING', 'CONFIRMED', 'PROCESSING', 'SHIPPED', 'DELIVERED', 'CANCELLED', 'REFUNDED'];
 

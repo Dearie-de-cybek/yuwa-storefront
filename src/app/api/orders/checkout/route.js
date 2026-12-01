@@ -10,6 +10,7 @@ export async function POST(request) {
   const body = await request.json().catch(() => ({}));
   const result = await orderService.checkout(user.id, body);
 
+  if (result.error === 'checkout_unavailable') return NextResponse.json({ message: 'Checkout is currently unavailable.' }, { status: 503 });
   if (result.error === 'missing_address') return NextResponse.json({ message: 'Shipping address is required' }, { status: 400 });
   if (result.error === 'empty_cart') return NextResponse.json({ message: 'Your cart is empty' }, { status: 400 });
   if (result.error === 'insufficient_stock') return NextResponse.json({ message: 'Some items are out of stock', details: result.details }, { status: 400 });

@@ -11,7 +11,7 @@ import Skeleton from '../../components/ui/Skeleton';
 import axios from 'axios';
 import { useAuth } from '../../context/AuthContext';
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL;
+const API_URL = process.env.NEXT_PUBLIC_API_URL ?? '';
 
 const STATUS_STYLES = {
   PENDING:    { bg: 'bg-yellow-50', text: 'text-yellow-700', dot: 'bg-yellow-500' },

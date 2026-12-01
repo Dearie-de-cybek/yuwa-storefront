@@ -1,0 +1,48 @@
+services:
+  commerce:
+    build: .
+    expose:
+      - '3000'
+    environment:
+      SERVICE_URL_COMMERCE_3000: ${SERVICE_URL_COMMERCE_3000}
+      DATABASE_URL: postgresql://${SERVICE_LOWERCASEUSER_COMMERCE}:${SERVICE_PASSWORD_64_COMMERCE}@postgres:5432/yuwa_commerce?connection_limit=5
+      JWT_SECRET: ${SERVICE_PASSWORD_64_JWT}
+      COMMERCE_TEST_CHECKOUT: ${COMMERCE_TEST_CHECKOUT:-false}
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+      RESEND_FROM_EMAIL: ${RESEND_FROM_EMAIL:-}
+      CLOUDINARY_CLOUD_NAME: ${CLOUDINARY_CLOUD_NAME:-}
+      CLOUDINARY_API_KEY: ${CLOUDINARY_API_KEY:-}
+      CLOUDINARY_API_SECRET: ${CLOUDINARY_API_SECRET:-}
+    healthcheck:
+      test: ['CMD', 'node', '-e', "fetch('http://127.0.0.1:3000/api/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 10s
+      timeout: 4s
+      retries: 6
+      start_period: 20s
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+    cpus: 1.0
+    mem_limit: 768m
+    memswap_limit: 768m
+  postgres:
+    image: postgres:17-bookworm
+    environment:
+      POSTGRES_USER: ${SERVICE_LOWERCASEUSER_COMMERCE}
+      POSTGRES_PASSWORD: ${SERVICE_PASSWORD_64_COMMERCE}
+      POSTGRES_DB: yuwa_commerce
+    command: ['postgres', '-c', 'max_connections=40', '-c', 'shared_buffers=128MB']
+    volumes:
+      - commerce-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    restart: unless-stopped
+    cpus: 1.0
+    mem_limit: 768m
+    memswap_limit: 768m
+volumes:
+  commerce-postgres:

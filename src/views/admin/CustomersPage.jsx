@@ -8,7 +8,7 @@ import { toast } from 'sonner';
 import { Mail, Phone, ShoppingBag, Loader2 } from 'lucide-react';
 import Skeleton from '../../components/ui/Skeleton';
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL;
+const API_URL = process.env.NEXT_PUBLIC_API_URL ?? '';
 
 export default function CustomersPage() {
   const { token } = useAuth();
