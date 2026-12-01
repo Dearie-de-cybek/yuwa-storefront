@@ -5,7 +5,7 @@ import { toast } from 'sonner';
 import { Section, IconButton, AddButton } from './ui';
 import { Plus, Trash2, ChevronUp, ChevronDown, Image as ImageIcon, Film, Upload, Loader2 } from 'lucide-react';
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL;
+const API_URL = process.env.NEXT_PUBLIC_API_URL ?? '';
 
 export default function MediaTab({ media, updateField }) {
 

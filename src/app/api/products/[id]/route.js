@@ -1,11 +1,13 @@
 import { NextResponse } from 'next/server';
 import * as productService from '@/server/services/productService';
-import { requireAdmin } from '@/server/auth';
+import { getAuthUser, requireAdmin } from '@/server/auth';
 
 // GET /api/products/:id — public (UUID or slug)
 export async function GET(request, { params }) {
   const { id } = await params;
-  const product = await productService.findById(id);
+  const user = await getAuthUser(request);
+  const admin = user?.role === 'ADMIN' && user.isActive !== false;
+  const product = await productService.findById(id, { status: admin ? undefined : 'ACTIVE' });
   if (!product) return NextResponse.json({ message: 'Product not found' }, { status: 404 });
   return NextResponse.json(product);
 }

@@ -1,10 +1,13 @@
 import { NextResponse } from 'next/server';
 import * as productService from '@/server/services/productService';
-import { requireAdmin, queryParams } from '@/server/auth';
+import { getAuthUser, requireAdmin, queryParams } from '@/server/auth';
 
 // GET /api/products — public, paginated/filterable
 export async function GET(request) {
-  const result = await productService.findAll(queryParams(request));
+  const user = await getAuthUser(request);
+  const filters = queryParams(request);
+  if (user?.role !== 'ADMIN' || user.isActive === false) filters.status = 'ACTIVE';
+  const result = await productService.findAll(filters);
   return NextResponse.json(result);
 }
 

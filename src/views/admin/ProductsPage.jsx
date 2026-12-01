@@ -10,7 +10,7 @@ import { toast } from 'sonner';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL;
+const API_URL = process.env.NEXT_PUBLIC_API_URL ?? '';
 
 const STATUS_BADGE = {
   DRAFT:    'bg-yellow-100 text-yellow-800',

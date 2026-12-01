@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import OccasionShop from '@/views/occasion/OccasionShop';
-import * as productService from '@/server/services/productService';
+import { findProducts } from '@/server/storeCatalog';
 import { mapProductList } from '@/lib/product';
 import { occasionBySlug } from '@/lib/occasions';
 
@@ -18,7 +18,7 @@ export default async function Page({ params }) {
   const occasion = occasionBySlug(slug);
   if (!occasion) notFound();
 
-  const { products } = await productService.findAll({
+  const { products } = await findProducts({
     status: 'ACTIVE',
     occasion: occasion.value,
     limit: 100,

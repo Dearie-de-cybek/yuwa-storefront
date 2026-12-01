@@ -372,8 +372,9 @@ const _formatProductDetail = (product) => ({
  * @returns {{ products: Array, pagination: Object }}
  */
 const findAll = async ({ page = 1, limit = 20, status, category, search, featured, occasion, sort = 'newest' }) => {
-  const skip = (parseInt(page) - 1) * parseInt(limit);
-  const take = parseInt(limit);
+  const pageNumber = Math.min(10_000, Math.max(1, Number.parseInt(page, 10) || 1));
+  const take = Math.min(100, Math.max(1, Number.parseInt(limit, 10) || 20));
+  const skip = (pageNumber - 1) * take;
 
   const where = { isDeleted: false };
 
@@ -398,7 +399,7 @@ const findAll = async ({ page = 1, limit = 20, status, category, search, feature
 
   return {
     products: products.map(_formatProductList),
-    pagination: { page: parseInt(page), limit: take, total, pages: Math.ceil(total / take) },
+    pagination: { page: pageNumber, limit: take, total, pages: Math.ceil(total / take) },
   };
 };
 
@@ -406,12 +407,13 @@ const findAll = async ({ page = 1, limit = 20, status, category, search, feature
  * Fetch a single product by UUID or slug.
  * @returns {Object|null} Formatted product or null
  */
-const findById = async (idOrSlug) => {
+const findById = async (idOrSlug, { status } = {}) => {
   const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(idOrSlug);
 
   const product = await prisma.product.findFirst({
     where: {
       ...(isUuid ? { id: idOrSlug } : { slug: idOrSlug }),
+      ...(status ? { status } : {}),
       isDeleted: false,
     },
     include: FULL_INCLUDE,

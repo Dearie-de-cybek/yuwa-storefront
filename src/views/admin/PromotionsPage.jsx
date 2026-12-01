@@ -7,7 +7,7 @@ import { useAuth } from '../../context/AuthContext';
 import { toast } from 'sonner';
 import { Loader2, Trash2, Plus } from 'lucide-react';
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL;
+const API_URL = process.env.NEXT_PUBLIC_API_URL ?? '';
 
 const EMPTY = { title: '', code: '', discountType: 'PERCENTAGE', discountValue: '', minOrderAmount: '', maxUses: '' };
 

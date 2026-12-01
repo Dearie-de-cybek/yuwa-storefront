@@ -7,7 +7,7 @@ import { useAuth } from '../../context/AuthContext';
 import { toast } from 'sonner';
 import { Loader2, Upload, Trash2, Eye, EyeOff } from 'lucide-react';
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL;
+const API_URL = process.env.NEXT_PUBLIC_API_URL ?? '';
 const CITIES = ['Sydney', 'Melbourne', 'Brisbane', 'Perth'];
 
 export default function CommunityPage() {

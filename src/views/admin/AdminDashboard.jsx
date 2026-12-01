@@ -8,7 +8,7 @@ import { useRouter } from 'next/navigation';
 import { TrendingUp, Users, ShoppingBag, DollarSign } from 'lucide-react';
 import Skeleton from '../../components/ui/Skeleton';
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL;
+const API_URL = process.env.NEXT_PUBLIC_API_URL ?? '';
 
 const ACTIVE_STATUSES = ['PENDING', 'CONFIRMED', 'PROCESSING', 'SHIPPED'];
 

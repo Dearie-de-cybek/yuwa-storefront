@@ -11,6 +11,22 @@ npm run prisma:migrate
 npm run dev
 ```
 
+## Deploying to Coolify and Vercel
+
+Import the repository in Coolify with `compose.coolify.yml`. The commerce API exposes
+port 3000 and applies Prisma migrations at startup. PostgreSQL stays on the private
+Compose network with a persistent volume. Use independent stacks for staging and
+production. Check `/api/health` before routing the storefront to a new release.
+
+On Vercel, set `STORE_API_ORIGIN` to the production HTTPS API origin for Production
+and to the staging HTTPS origin for Preview. Leave `NEXT_PUBLIC_API_URL` empty for
+same-origin browser requests. Keep database, JWT, email and media credentials in
+Coolify. When rolling back an app image, verify that its Prisma schema expectations
+are compatible with the database migrations already applied.
+
+Live checkout needs a payment provider. `COMMERCE_TEST_CHECKOUT=true` is for an
+isolated staging instance with synthetic data only.
+
 ## Deploying to Railway
 
 1. Create a Railway project, add a **Postgres** plugin.

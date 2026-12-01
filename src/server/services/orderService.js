@@ -120,6 +120,10 @@ const _formatOrder = (order) => ({
 // 1. CHECKOUT — Create order from DIRECT PAYLOAD items
 // ============================================================
 const checkout = async (userId, data) => {
+  if (process.env.NODE_ENV === 'production' && process.env.COMMERCE_TEST_CHECKOUT !== 'true') {
+    return { error: 'checkout_unavailable' };
+  }
+
   // 1. Extract items directly from the payload instead of querying the DB cart
   const { items, shippingAddress, shippingMethod, customerPhone, promotionCode } = data;
 

@@ -1,10 +1,10 @@
 import OurStory from '@/views/story/OurStory';
-import * as brandStoryService from '@/server/services/brandStoryService';
+import { getStory } from '@/server/storeCatalog';
 
 export const dynamic = 'force-dynamic';
 
 export async function generateMetadata() {
-  const story = await brandStoryService.get();
+  const story = await getStory();
   return {
     title: `${story.heroTitle} ${story.heroAccent} · YUWA`,
     description: story.heroBody,
@@ -12,6 +12,6 @@ export async function generateMetadata() {
 }
 
 export default async function Page() {
-  const story = await brandStoryService.get();
+  const story = await getStory();
   return <OurStory story={story} />;
 }
