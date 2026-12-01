@@ -8,7 +8,7 @@
 
 import { Resend } from 'resend';
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+let resend;
 const FROM = process.env.RESEND_FROM_EMAIL || 'YUWA <orders@yuwa.com>';
 
 // ============================================================
@@ -184,6 +184,13 @@ const sendStatusUpdate = async (order, newStatus, extras = {}) => {
 
 const _send = async (to, subject, htmlContent) => {
   try {
+    const apiKey = process.env.RESEND_API_KEY;
+    if (!apiKey) {
+      console.warn('Order email skipped because RESEND_API_KEY is unset');
+      return null;
+    }
+
+    resend ??= new Resend(apiKey);
     const result = await resend.emails.send({
       from: FROM,
       to,
